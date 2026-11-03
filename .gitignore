@@ -1,0 +1,4 @@
+node_modules/
+server/dist/
+coverage/
+.DS_Store

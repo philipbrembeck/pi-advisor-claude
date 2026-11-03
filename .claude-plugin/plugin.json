@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "pi-advisor-claude",
+  "version": "0.0.0",
+  "description": "Consult a second Claude model for an independent review, recommendation, or decision.",
+  "author": {
+    "name": "Philip Brembeck"
+  },
+  "repository": "https://github.com/philipbrembeck/pi-advisor-claude",
+  "license": "MIT",
+  "userConfig": {
+    "advisorModel": {
+      "type": "string",
+      "title": "Advisor model",
+      "description": "Model used for independent advisor consultations. Accepts Claude model aliases or IDs.",
+      "default": "opus"
+    },
+    "advisorFallbackModel": {
+      "type": "string",
+      "title": "Fallback model",
+      "description": "Optional model to try if the primary advisor call fails.",
+      "default": ""
+    },
+    "advisorBudget": {
+      "type": "number",
+      "title": "Session consultation budget",
+      "description": "Maximum advisor calls per session.",
+      "default": 5,
+      "min": 0
+    },
+    "advisorDisableSameModel": {
+      "type": "boolean",
+      "title": "Skip same-model consultations",
+      "description": "Skip a consultation when the executor and advisor use the same model.",
+      "default": true
+    },
+    "outcomeLogging": {
+      "type": "boolean",
+      "title": "Enable outcome logging",
+      "description": "Allow the agent to record whether advice was adopted and validated.",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "advisor": {
+      "command": "bun",
+      "args": ["run", "${CLAUDE_PLUGIN_ROOT}/server/index.ts"],
+      "env": {
+        "ADVISOR_MODEL": "${user_config.advisorModel}",
+        "ADVISOR_FALLBACK_MODEL": "${user_config.advisorFallbackModel}",
+        "ADVISOR_BUDGET": "${user_config.advisorBudget}",
+        "ADVISOR_DISABLE_SAME_MODEL": "${user_config.advisorDisableSameModel}",
+        "ADVISOR_OUTCOME_LOGGING": "${user_config.outcomeLogging}"
+      }
+    }
+  }
+}

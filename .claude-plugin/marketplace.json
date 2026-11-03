@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "pi-advisor-claude",
+  "owner": {
+    "name": "Philip Brembeck"
+  },
+  "description": "A Claude Code plugin for independent advisor consultations.",
+  "plugins": [
+    {
+      "name": "pi-advisor-claude",
+      "source": {
+        "source": "github",
+        "repo": "philipbrembeck/pi-advisor-claude"
+      },
+      "description": "Consult a second Claude model for an independent review, recommendation, or decision."
+    }
+  ]
+}
