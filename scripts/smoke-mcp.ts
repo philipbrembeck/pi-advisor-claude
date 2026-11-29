@@ -17,6 +17,7 @@ try {
   await client.connect(transport);
   const { tools } = await client.listTools();
   assert(tools.some((tool) => tool.name === "ask_advisor"), "ask_advisor missing from tools/list");
+  assert(tools.some((tool) => tool.name === "record_advisor_outcome"), "record_advisor_outcome missing from tools/list");
 
   const success = await client.callTool({
     name: "ask_advisor",
@@ -24,7 +25,7 @@ try {
   });
   assert.equal(success.isError, undefined, "valid call returned an MCP error");
   const structuredContent = success.structuredContent as { adviceId?: unknown } | undefined;
-  assert.equal(structuredContent?.adviceId, "stub-advice-id");
+  assert.equal(structuredContent?.adviceId, "selfcheck-advice-id");
 
   const invalid = await client.callTool({ name: "ask_advisor", arguments: {} });
   assert.equal(invalid.isError, true, "call with no question or draft was not rejected");

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "pi-advisor-claude",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Consult a second Claude model for an independent review, recommendation, or decision.",
   "author": {
     "name": "Philip Brembeck"
@@ -27,6 +27,27 @@
       "description": "Maximum advisor calls per session.",
       "default": 5,
       "min": 0
+    },
+    "advisorTimeoutMs": {
+      "type": "number",
+      "title": "Advisor request timeout (ms)",
+      "description": "Timeout for direct API and CLI requests. Set to 0 to disable the plugin-owned timer; Claude Code or the provider may still stop the request.",
+      "default": 600000,
+      "min": 0,
+      "max": 2147483647
+    },
+    "advisorMaxOutputTokens": {
+      "type": "number",
+      "title": "Advisor output token limit",
+      "description": "Finite Messages API max_tokens request. The model or gateway may impose a lower limit; this setting is not applied to the Claude CLI fallback.",
+      "default": 64000,
+      "min": 1
+    },
+    "advisorEffort": {
+      "type": "string",
+      "title": "Advisor effort",
+      "description": "Optional model effort: low, medium, high, xhigh, or max. Leave blank for the provider default; support varies by model/gateway.",
+      "default": ""
     },
     "advisorDisableSameModel": {
       "type": "boolean",

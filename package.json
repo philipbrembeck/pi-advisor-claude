@@ -1,6 +1,6 @@
 {
   "name": "pi-advisor-claude",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": false,
   "type": "module",
   "description": "A Claude Code plugin that brings pi-advisor's Executor/Advisor flow to Claude Code.",
@@ -9,10 +9,12 @@
     "build:node": "bun build server/index.ts --target=node --packages=bundle --outfile=server/dist/index.js",
     "build": "bun run build:node",
     "lint": "oxlint . --deny-warnings",
+    "manual:wrong-token": "bun run scripts/manual-wrong-token.ts",
     "selfcheck:bun": "bun run server/index.ts --selfcheck",
     "selfcheck:node": "bun run build:node && node server/dist/index.js --selfcheck",
-    "smoke:bun": "bun run scripts/smoke-mcp.ts -- bun run server/index.ts",
-    "smoke:node": "bun run build:node && bun run scripts/smoke-mcp.ts -- node server/dist/index.js",
+    "smoke:bun": "bun run scripts/smoke-mcp.ts -- bun run server/index.ts --selfcheck-stdio",
+    "smoke:consultation": "bun run scripts/smoke-consultation.ts",
+    "smoke:node": "bun run build:node && bun run scripts/smoke-mcp.ts -- node server/dist/index.js --selfcheck-stdio",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

@@ -11,5 +11,5 @@
     "types": ["bun", "node"],
     "noEmit": true
   },
-  "include": ["server/**/*.ts", "scripts/**/*.ts", "test/**/*.ts"]
+  "include": ["server/**/*.ts", "hooks/**/*.ts", "scripts/**/*.ts", "test/**/*.ts"]
 }

@@ -1,0 +1,6 @@
+{"type":"user","message":{"role":"user","content":"Old user prompt that must not cross compaction."},"uuid":"old-user"}
+{"type":"assistant","message":{"role":"assistant","model":"claude-haiku-4-5","content":[{"type":"text","text":"Old response."}]},"uuid":"old-assistant"}
+{"type":"system","subtype":"compact_boundary","uuid":"boundary"}
+{"type":"summary","summary":"Earlier work compared the config and auth flow."}
+{"type":"user","message":{"role":"user","content":"Now check the error path."},"uuid":"new-user"}
+{"type":"assistant","message":{"role":"assistant","model":"claude-opus-5-5","content":[{"type":"tool_use","id":"toolu_current","name":"ask_advisor","input":{"question":"Review the failure behavior"}}]},"uuid":"current"}

@@ -1,0 +1,4 @@
+{"type":"user","message":{"role":"user","content":"Check the existing behavior."},"uuid":"user-1"}
+{"type":"assistant","message":{"role":"assistant","model":"claude-sonnet-5-5","content":[{"type":"text","text":"I will inspect the implementation."},{"type":"tool_use","id":"toolu_read_1","name":"Read","input":{"file_path":"src/a.ts"}}]},"uuid":"assistant-1"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_read_1","content":"The implementation returns the cached value."}]},"uuid":"tool-result-1"}
+{"type":"assistant","message":{"role":"assistant","model":"claude-opus-5-5","content":[{"type":"text","text":"The cached value may be stale."},{"type":"tool_use","id":"toolu_current","name":"mcp__plugin_pi-advisor-claude_advisor__ask_advisor","input":{"question":"How should I handle this?"}}]},"uuid":"assistant-current"}

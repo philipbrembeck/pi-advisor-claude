@@ -7,6 +7,9 @@
         "ADVISOR_MODEL": "${user_config.advisorModel}",
         "ADVISOR_FALLBACK_MODEL": "${user_config.advisorFallbackModel}",
         "ADVISOR_BUDGET": "${user_config.advisorBudget}",
+        "ADVISOR_TIMEOUT_MS": "${user_config.advisorTimeoutMs}",
+        "ADVISOR_MAX_OUTPUT_TOKENS": "${user_config.advisorMaxOutputTokens}",
+        "ADVISOR_EFFORT": "${user_config.advisorEffort}",
         "ADVISOR_DISABLE_SAME_MODEL": "${user_config.advisorDisableSameModel}",
         "ADVISOR_OUTCOME_LOGGING": "${user_config.outcomeLogging}"
       }
