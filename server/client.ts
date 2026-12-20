@@ -229,6 +229,12 @@ export async function callMessagesApi(
   try {
     bodyText = await response.text();
   } catch (error) {
+    if (request.signal?.aborted) {
+      throw new MessagesApiError("Messages API request was cancelled.", "cancelled", undefined, { cause: error });
+    }
+    if (timeoutSignal?.aborted) {
+      throw new MessagesApiError(`Messages API request timed out after ${timeoutMs} ms.`, "availability", undefined, { cause: error });
+    }
     throw new MessagesApiError(
       `Messages API response could not be read (HTTP ${response.status}).`,
       "invalid-response",

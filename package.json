@@ -1,18 +1,21 @@
 {
   "name": "pi-advisor-claude",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "description": "A Claude Code plugin that brings pi-advisor's Executor/Advisor flow to Claude Code.",
   "license": "MIT",
   "scripts": {
-    "build:node": "bun build server/index.ts --target=node --packages=bundle --outfile=server/dist/index.js",
-    "build": "bun run build:node",
+    "build:node": "bun build server/launcher.ts --target=node --format=esm --packages=bundle --outfile=server/dist/index.js",
+    "build:plugin": "bun build server/launcher.ts --target=node --format=esm --packages=bundle --outfile=server/bundle/index.js",
+    "build": "bun run build:plugin",
+    "selfcheck:plugin": "bun run build:plugin && node server/bundle/index.js --selfcheck",
+    "smoke:plugin": "bun run build:plugin && bun run scripts/smoke-mcp.ts -- node server/bundle/index.js --selfcheck-stdio",
     "lint": "oxlint . --deny-warnings",
     "manual:wrong-token": "bun run scripts/manual-wrong-token.ts",
-    "selfcheck:bun": "bun run server/index.ts --selfcheck",
+    "selfcheck:bun": "bun run server/launcher.ts --selfcheck",
     "selfcheck:node": "bun run build:node && node server/dist/index.js --selfcheck",
-    "smoke:bun": "bun run scripts/smoke-mcp.ts -- bun run server/index.ts --selfcheck-stdio",
+    "smoke:bun": "bun run scripts/smoke-mcp.ts -- bun run server/launcher.ts --selfcheck-stdio",
     "smoke:consultation": "bun run scripts/smoke-consultation.ts",
     "smoke:node": "bun run build:node && bun run scripts/smoke-mcp.ts -- node server/dist/index.js --selfcheck-stdio",
     "test": "bun test",
@@ -23,9 +26,16 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/exec": "^8.0.1",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/release-notes-generator": "^15.0.1",
     "@types/bun": "^1.2.22",
     "@types/node": "^24.7.2",
     "oxlint": "^1.91.0",
+    "semantic-release": "^26.0.3",
     "typescript": "^5.9.3"
   }
 }

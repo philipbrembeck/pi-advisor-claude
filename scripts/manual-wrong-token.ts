@@ -78,7 +78,7 @@ writeHandoffRecord(handoffToken, {
   createdAt: Date.now(),
 }, dataDir);
 
-const serverPath = fileURLToPath(new URL("../server/index.ts", import.meta.url));
+const serverPath = fileURLToPath(new URL("../server/launcher.ts", import.meta.url));
 const client = new Client({ name: "pi-advisor-wrong-token-check", version: "0.0.0" });
 const transport = new StdioClientTransport({
   command: "bun",

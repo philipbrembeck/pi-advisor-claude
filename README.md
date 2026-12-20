@@ -2,11 +2,11 @@
 
 A Claude Code plugin for requesting an independent second opinion from a configured advisor model.
 
-> **Phase 5 status:** Fallback-model retry and `/advisor-manual` passed a Herdr live check with a rejected primary model and a successful Sonnet fallback. CI, version `0.1.0`, and mocked smoke coverage are implemented. OAuth-only CLI fallback, marketplace installation, and recovery from an actual provider outage remain unverified.
+> **Verification:** The `v0.1.0` marketplace install exposed a missing-SDK issue. This checkout bundles the MCP server for Node; hooks still require Bun. A marketplace reinstall must be verified after publishing the fix. OAuth-only CLI fallback and recovery from an actual provider outage have not been verified live.
 
 ## Development install
 
-Requirements: Claude Code and Bun.
+Requirements: Claude Code, Node.js for the bundled MCP server, and Bun for plugin hooks.
 
 Launch it from the directory above this checkout so Claude Code does not also load the plugin's `.mcp.json` as a project MCP file:
 
@@ -19,7 +19,7 @@ If you launch from the plugin repository root, `.mcp.json` can appear twice: as 
 
 ## Marketplace install
 
-After this repository is published to GitHub, add the repository as a marketplace and install the plugin:
+Add the GitHub repository as a marketplace and install the plugin:
 
 ```text
 /plugin marketplace add philipbrembeck/pi-advisor-claude
@@ -77,7 +77,7 @@ The returned `usage` object includes only provider-reported fields. Missing toke
 
 The PreToolUse hook reads the session transcript when available, keeps a capped recent text projection, and binds it to that specific MCP tool invocation with a short-lived one-time handoff token. The MCP server retrieves context and session identity from the matching record; caller-supplied `context`, `activeModel`, or `sessionId` values are ignored. If the transcript itself is unavailable, a valid handoff can still carry the question/draft without context. If the handoff or initialized session state is unavailable, calls fail closed before any provider request. Transcript context may lag by one turn. The same-model check fails open unless the current tool-use record contains a model ID.
 
-The conversation projection is sent to the configured Advisor endpoint along with the question/draft. It treats transcript text as untrusted, omits image pixels and internal reasoning blocks, and applies size limits; v1 does not provide full secret redaction. Handoff records live under `${CLAUDE_PLUGIN_DATA}/advisor-handoffs/` for at most five minutes and are consumed once. The session ledger under `${CLAUDE_PLUGIN_DATA}/sessions/` contains budget counters, prompt/tool-use IDs, follow-up fencing metadata, and outcome metadata. Separate initialization markers live under `${CLAUDE_PLUGIN_DATA}/session-initialization/`, so deleting the ledger directory cannot silently reset an established session's budget. The ledger does not contain follow-up conversation payloads or raw advice text.
+The conversation projection is sent to the configured Advisor endpoint along with the question/draft. It treats transcript text as untrusted, omits image pixels and internal reasoning blocks, and applies size limits; v1 does not provide full secret redaction. Handoff records live under `${CLAUDE_PLUGIN_DATA}/advisor-handoffs/` and can be consumed only once; records older than five minutes are rejected. A claimed record is deleted on a best-effort basis after the claim. Cleanup also runs opportunistically at session start and when writing a handoff, scanning up to 128 directory entries and attempting to remove eligible files whose modification times are more than six minutes old. There is no guaranteed timed deletion: unused or undeleted files can remain on disk longer, including indefinitely if cleanup does not run or cannot remove them. The session ledger under `${CLAUDE_PLUGIN_DATA}/sessions/` contains budget counters, prompt/tool-use IDs, follow-up fencing metadata, and outcome metadata. Separate initialization markers live under `${CLAUDE_PLUGIN_DATA}/session-initialization/`, so deleting the ledger directory cannot silently reset an established session's budget. The ledger does not contain follow-up conversation payloads or raw advice text.
 
 `UserPromptSubmit` uses Claude Code's `prompt_id` when present to deduplicate turn markers; if it is absent, the hook uses conservative at-least-once counting and never deduplicates by prompt text. `PostToolUse` and `PostToolUseFailure` deduplicate by `tool_use_id`; both Advisor tools are excluded from the intervening-tool counter. Budget feedback is added to context after `ask_advisor` completes.
 
@@ -111,24 +111,15 @@ The check sends one request to the configured endpoint with a test credential, t
 
 ## Node runtime bundle
 
-The development `.mcp.json` launches TypeScript with Bun. To build a JavaScript bundle that runs on Node.js:
+The plugin `.mcp.json` launches the committed bundle at `server/bundle/index.js` with Node, so marketplace clones do not need `node_modules`. Regenerate it after editing server TypeScript:
 
 ```sh
-bun install
-bun run build:node
-node server/dist/index.js --selfcheck
+bun install --frozen-lockfile
+bun run build:plugin
+node server/bundle/index.js --selfcheck
 ```
 
-For a local Node-based plugin launch, update the `advisor` server in `.mcp.json` to:
-
-```json
-{
-  "command": "node",
-  "args": ["${CLAUDE_PLUGIN_ROOT}/server/dist/index.js"]
-}
-```
-
-The bundle is generated into the ignored `server/dist/` directory; build it before switching the local plugin to Node. The Node runtime does not need Bun for the bundled MCP server after the bundle has been created. The current hook commands still use Bun.
+The CI workflow uses Bun `1.5.0` and verifies the generated bundle is tracked and has no diff. Hook commands still run TypeScript through Bun; the Node bundle covers the MCP server only. `bun run build:node` remains a separate development check that writes `server/dist/index.js`.
 
 ## Project layout
 

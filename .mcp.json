@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "advisor": {
-      "command": "bun",
-      "args": ["run", "${CLAUDE_PLUGIN_ROOT}/server/index.ts"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/bundle/index.js"],
       "env": {
         "ADVISOR_MODEL": "${user_config.advisorModel}",
         "ADVISOR_FALLBACK_MODEL": "${user_config.advisorFallbackModel}",

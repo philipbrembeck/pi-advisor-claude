@@ -182,6 +182,52 @@ describe("callMessagesApi", () => {
     }
   });
 
+  test("classifies a timeout while reading the response as an availability failure", async () => {
+    const cause = new Error("body aborted");
+    await expect(
+      callMessagesApi(
+        { model: "opus", systemPrompt: "rules", prompt: "question", auth: auth() },
+        { timeoutMs: 10, fetchImpl: async (_input, init) => {
+          const response = new Response(null, { status: 200 });
+          response.text = () => new Promise((_resolve, reject) => {
+            if (init!.signal!.aborted) reject(cause);
+            else init!.signal!.addEventListener("abort", () => reject(cause), { once: true });
+          });
+          return response;
+        } },
+      ),
+    ).rejects.toMatchObject({ kind: "availability", fallbackEligible: true, cause });
+  });
+
+  test("classifies caller cancellation while reading the response as cancelled", async () => {
+    const controller = new AbortController();
+    const cause = new Error("body aborted");
+    await expect(
+      callMessagesApi(
+        { model: "opus", systemPrompt: "rules", prompt: "question", auth: auth(), signal: controller.signal },
+        { fetchImpl: async () => {
+          const response = new Response(null, { status: 200 });
+          response.text = async () => { controller.abort(); throw cause; };
+          return response;
+        } },
+      ),
+    ).rejects.toMatchObject({ kind: "cancelled", fallbackEligible: false, cause });
+  });
+
+  test("classifies other response read failures as invalid responses", async () => {
+    const cause = new Error("body read failed");
+    await expect(
+      callMessagesApi(
+        { model: "opus", systemPrompt: "rules", prompt: "question", auth: auth() },
+        { fetchImpl: async () => {
+          const response = new Response(null, { status: 200 });
+          response.text = async () => { throw cause; };
+          return response;
+        } },
+      ),
+    ).rejects.toMatchObject({ kind: "invalid-response", status: 200, fallbackEligible: false, cause });
+  });
+
   test("classifies network failures as availability failures", async () => {
     await expect(
       callMessagesApi(

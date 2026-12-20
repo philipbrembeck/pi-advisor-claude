@@ -2,8 +2,6 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { z } from "zod";
 import { consultAdvisor } from "./consultation.js";
 import type {
@@ -22,7 +20,7 @@ import {
 import type { UserAdvisorArguments, UserOutcomeArguments } from "./store.js";
 
 const SERVER_NAME = "pi-advisor-claude-advisor";
-const SERVER_VERSION = "0.1.0";
+const SERVER_VERSION = "0.1.1";
 const TOOL_NAME = "ask_advisor";
 const OUTCOME_TOOL_NAME = "record_advisor_outcome";
 
@@ -281,27 +279,16 @@ async function runSelfcheck(): Promise<void> {
   }
 }
 
-async function main(): Promise<void> {
-  if (process.argv.includes("--selfcheck")) {
+export async function runServerProcess(args = process.argv): Promise<void> {
+  if (args.includes("--selfcheck")) {
     await runSelfcheck();
     return;
   }
 
   const server = createAdvisorServer(
-    process.argv.includes("--selfcheck-stdio") ? selfcheckConsultation : undefined,
+    args.includes("--selfcheck-stdio") ? selfcheckConsultation : undefined,
   );
   await server.connect(new StdioServerTransport());
-}
-
-const isMainModule =
-  process.argv[1] !== undefined &&
-  pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
-
-if (isMainModule) {
-  main().catch((error: unknown) => {
-    console.error("pi-advisor-claude MCP server failed:", error);
-    process.exitCode = 1;
-  });
 }
 
 export { OUTCOME_TOOL_NAME, TOOL_NAME };
