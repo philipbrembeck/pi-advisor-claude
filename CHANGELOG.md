@@ -1,3 +1,9 @@
+## [0.1.1](https://github.com/philipbrembeck/pi-advisor-claude/compare/v0.1.0...v0.1.1) (2026-12-20)
+
+### Bug Fixes
+
+* complete marketplace packaging and release automation ([167452d](https://github.com/philipbrembeck/pi-advisor-claude/commit/167452da991607a0c6f80aaf8d08e1c4a3d08292))
+
 # Changelog
 
 All notable changes to this project will be documented here.
