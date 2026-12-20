@@ -2,29 +2,29 @@
 
 A Claude Code plugin for requesting an independent second opinion from a configured advisor model.
 
-> **Verification:** The `v0.1.0` marketplace install exposed a missing-SDK issue. This checkout bundles the MCP server for Node; hooks still require Bun. A marketplace reinstall must be verified after publishing the fix. OAuth-only CLI fallback and recovery from an actual provider outage have not been verified live.
+## Install
+
+Requirements: Claude Code, Node.js for the MCP server, and Bun for plugin hooks. The installed plugin bundles its MCP dependencies; it does not need `node_modules`.
+
+In Claude Code, add the marketplace and install the plugin:
+
+```text
+/plugin marketplace add philipbrembeck/pi-advisor-claude
+/plugin install pi-advisor-claude@pi-advisor-claude
+```
+
+Restart Claude Code, check `/mcp` for `plugin:pi-advisor-claude:advisor`, and ask Claude for an independent review. You can also run `/pi-advisor-claude:advisor-manual` with an optional question.
 
 ## Development install
 
-Requirements: Claude Code, Node.js for the bundled MCP server, and Bun for plugin hooks.
-
-Launch it from the directory above this checkout so Claude Code does not also load the plugin's `.mcp.json` as a project MCP file:
+From the directory above this checkout, run:
 
 ```sh
 cd /path/to/repository-parent
 claude --plugin-dir ./pi-advisor-claude
 ```
 
-If you launch from the plugin repository root, `.mcp.json` can appear twice: as a project MCP (where `${CLAUDE_PLUGIN_ROOT}` is not substituted) and as the plugin MCP. In Claude Code, check `/mcp` for `plugin:pi-advisor-claude:advisor`, then ask the agent to call `ask_advisor` with a question/draft or an empty object for a general review when transcript context is available.
-
-## Marketplace install
-
-Add the GitHub repository as a marketplace and install the plugin:
-
-```text
-/plugin marketplace add philipbrembeck/pi-advisor-claude
-/plugin install pi-advisor-claude@pi-advisor-claude
-```
+Launching from the repository root can load `.mcp.json` twice: as a project MCP and as a plugin MCP. The project copy does not substitute `${CLAUDE_PLUGIN_ROOT}`.
 
 ## Configuration
 
@@ -129,7 +129,7 @@ The CI workflow uses Bun `1.5.0` and verifies the generated bundle is tracked an
 server/          MCP server, budget/follow-up/outcome modules, transcript/store, and tests
 hooks/           SessionStart, PreToolUse, UserPromptSubmit, and post-tool activity hooks
 scripts/         MCP protocol smoke tests and opt-in wrong-token check
-.github/         CI for unit, runtime-bundle, and mocked end-to-end checks
+.github/         CI for unit, runtime-bundle, and installed-plugin integration checks
 ```
 
 ## Development checks
@@ -141,9 +141,12 @@ bun run lint
 bun run selfcheck:bun
 bun run smoke:bun
 bun run smoke:consultation
+bun run smoke:installed -- .
 bun run selfcheck:node
 bun run smoke:node
 ```
+
+The installed-plugin smoke test runs the hooks and bundled server against a local mock API; it does not contact a provider. Pass an installed plugin directory instead of `.` to test a marketplace installation.
 
 ## License
 

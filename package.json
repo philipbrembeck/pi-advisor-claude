@@ -17,6 +17,7 @@
     "selfcheck:node": "bun run build:node && node server/dist/index.js --selfcheck",
     "smoke:bun": "bun run scripts/smoke-mcp.ts -- bun run server/launcher.ts --selfcheck-stdio",
     "smoke:consultation": "bun run scripts/smoke-consultation.ts",
+    "smoke:installed": "bun run scripts/smoke-installed.ts",
     "smoke:node": "bun run build:node && bun run scripts/smoke-mcp.ts -- node server/dist/index.js --selfcheck-stdio",
     "test": "bun test",
     "typecheck": "tsc --noEmit"

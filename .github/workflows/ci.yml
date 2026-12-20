@@ -28,6 +28,7 @@ jobs:
       - run: bun run selfcheck:bun
       - run: bun run smoke:bun
       - run: bun run smoke:consultation
+      - run: bun run smoke:installed "$GITHUB_WORKSPACE"
       - run: bun run selfcheck:node
       - run: bun run smoke:node
       - run: bun run selfcheck:plugin
