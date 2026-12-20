@@ -20,7 +20,7 @@ import {
 import type { UserAdvisorArguments, UserOutcomeArguments } from "./store.js";
 
 const SERVER_NAME = "pi-advisor-claude-advisor";
-const SERVER_VERSION = "0.1.2";
+const SERVER_VERSION = "0.1.3";
 const TOOL_NAME = "ask_advisor";
 const OUTCOME_TOOL_NAME = "record_advisor_outcome";
 

@@ -1,3 +1,9 @@
+## [0.1.3](https://github.com/philipbrembeck/pi-advisor-claude/compare/v0.1.2...v0.1.3) (2026-12-20)
+
+### Bug Fixes
+
+* publish revised plugin documentation ([2344741](https://github.com/philipbrembeck/pi-advisor-claude/commit/23447415918c3eb58169fb2ec909adb1f6e765fb))
+
 ## [0.1.2](https://github.com/philipbrembeck/pi-advisor-claude/compare/v0.1.1...v0.1.2) (2026-12-20)
 
 ### Bug Fixes
