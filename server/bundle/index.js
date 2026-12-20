@@ -22240,7 +22240,7 @@ async function runWithFallback(primaryModel, primary, fallback, shouldFallback =
 
 // server/index.ts
 var SERVER_NAME = "pi-advisor-claude-advisor";
-var SERVER_VERSION = "0.1.1";
+var SERVER_VERSION = "0.1.2";
 var TOOL_NAME = "ask_advisor";
 var OUTCOME_TOOL_NAME = "record_advisor_outcome";
 var formatToolResult = (result) => {

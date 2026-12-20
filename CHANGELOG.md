@@ -1,3 +1,9 @@
+## [0.1.2](https://github.com/philipbrembeck/pi-advisor-claude/compare/v0.1.1...v0.1.2) (2026-12-20)
+
+### Bug Fixes
+
+* verify installed plugin and clarify setup ([ae315b4](https://github.com/philipbrembeck/pi-advisor-claude/commit/ae315b4647da4caaf5cd7137ced16d3dadf4f2c2))
+
 ## [0.1.1](https://github.com/philipbrembeck/pi-advisor-claude/compare/v0.1.0...v0.1.1) (2026-12-20)
 
 ### Bug Fixes
